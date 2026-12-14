@@ -965,17 +965,30 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     <!-- Hero Section -->
     <section id="home" class="pt-20 pb-24 md:pt-28 md:pb-28">
-      <p class="eyebrow mb-4">HELLO, I'M</p>
-      <h1 id="hero-name" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6">Saptarshi Datta</h1>
-      <p id="hero-bio" class="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-400 mb-9">I am a Data Science student with a strong interest in mathematics, machine learning, and computational problem-solving.
-Currently, I am expanding my skills in Python and statistical computing while exploring machine learning, and practical applications of statistics and mathematics. I am particularly interested in learning through projects, solving challenging problems, and continuously strengthening my analytical and technical abilities.</p>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="#contact" class="inline-flex items-center justify-center rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-red-600 transition-colors">
-          Let's connect
-        </a>
-        <button id="view-cv-btn" type="button" class="inline-flex items-center justify-center rounded-md border border-borderSubtle bg-surface px-6 py-2.5 text-sm font-semibold text-slate-200 hover:border-accent hover:text-white transition-colors">
-          View CV
-        </button>
+      <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+        <div class="flex-1">
+          <p class="eyebrow mb-4">HELLO, I'M</p>
+          <h1 id="hero-name" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
+            Saptarshi Datta
+          </h1>
+          <p id="hero-bio" class="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-400 mb-9"></p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#contact" class="inline-flex items-center justify-center rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-red-600 transition-colors">
+              Let's connect
+            </a>
+            <button id="view-cv-btn" type="button" class="inline-flex items-center justify-center rounded-md border border-borderSubtle bg-surface px-6 py-2.5 text-sm font-semibold text-slate-200 hover:border-accent hover:text-white transition-colors">
+              View CV
+            </button>
+          </div>
+        </div>
+
+        <div class="shrink-0">
+          <img
+            src="photo.jpg"
+            alt="Saptarshi Datta"
+            class="h-56 w-56 sm:h-64 sm:w-64 md:h-72 md:w-72 rounded-full object-cover object-top border-2 border-accent/60 shadow-2xl"
+          />
+        </div>
       </div>
     </section>
 
