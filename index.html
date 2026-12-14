@@ -719,7 +719,15 @@
       // Contact buttons
       document.getElementById('contact-email-btn').addEventListener('click', () => {
         if (PORTFOLIO_DATA.email) {
-          window.location.href = `mailto:${PORTFOLIO_DATA.email}`;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(PORTFOLIO_DATA.email).catch(() => {});
+          }
+          openInfoModal(
+            'EMAIL',
+            PORTFOLIO_DATA.email,
+            'Email address copied to your clipboard! You can paste it into Gmail or any email app.'
+          );
+          window.open(`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(PORTFOLIO_DATA.email)}`, '_blank', 'noopener,noreferrer');
         } else {
           openInfoModal('EMAIL', 'Contact Email', 'No email address has been configured yet.');
         }
