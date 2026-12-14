@@ -1002,16 +1002,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <!-- Skills & Languages Section -->
     <section id="skills" class="py-16 border-t border-borderSubtle/60">
       <h2 class="text-3xl font-bold tracking-tight text-white mb-7">Skills &amp; Languages</h2>
-      <div id="skills-tabs" class="flex flex-wrap gap-2.5 mb-8"><button type="button" class="tab-btn active">Programming</button><button type="button" class="tab-btn ">Web Tech</button><button type="button" class="tab-btn ">Statistical Tools</button><button type="button" class="tab-btn ">Environments</button><button type="button" class="tab-btn ">Spoken Languages</button></div>
+      <div id="skills-tabs" class="flex flex-wrap gap-2.5 mb-8"><button type="button" class="tab-btn active">Programming</button><button type="button" class="tab-btn ">Statistical Tools</button><button type="button" class="tab-btn ">Environments</button>
       <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"><div class="card-surface rounded-xl p-5"><div class="mb-3">
           <h3 class="text-base font-bold text-white mb-1.5">Python</h3>
           <span class="inline-block rounded bg-accent/10 border border-accent/25 px-2 py-0.5 text-[11px] font-medium text-accent">Proficient</span>
         </div><div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-borderSubtle/60"><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">SciPy</span><span class="pill">Scikit-learn</span><span class="pill">Matplotlib</span><span class="pill">OpenCV</span></div></div><div class="card-surface rounded-xl p-5"><div class="mb-3">
-          <h3 class="text-base font-bold text-white mb-1.5">C++</h3>
-          <span class="inline-block rounded bg-accent/10 border border-accent/25 px-2 py-0.5 text-[11px] font-medium text-accent">Intermediate</span>
-        </div></div><div class="card-surface rounded-xl p-5"><div class="mb-3">
           <h3 class="text-base font-bold text-white mb-1.5">R</h3>
-          <span class="inline-block rounded bg-accent/10 border border-accent/25 px-2 py-0.5 text-[11px] font-medium text-accent">Proficient</span>
+          <span class="inline-block rounded bg-accent/10 border border-accent/25 px-2 py-0.5 text-[11px] font-medium text-accent">Intermediate</span>
         </div><div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-borderSubtle/60"><span class="pill">dplyr</span><span class="pill">ggplot2</span><span class="pill">lattice</span></div></div><div class="card-surface rounded-xl p-5"><div class="mb-3">
           <h3 class="text-base font-bold text-white mb-1.5">SQL</h3>
           <span class="inline-block rounded bg-accent/10 border border-accent/25 px-2 py-0.5 text-[11px] font-medium text-accent">Intermediate</span>
@@ -1177,21 +1174,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               "SciPy",
               "Scikit-learn",
               "Matplotlib",
-              "OpenCV"
             ]
           },
-          {
-            "name": "C++",
-            "level": "Intermediate",
-            "items": []
-          },
+          
           {
             "name": "R",
-            "level": "Proficient",
-            "items": [
-              "dplyr",
-              "ggplot2",
-              "lattice"
+            "level": "Intermediate",
             ]
           },
           {
@@ -1200,32 +1188,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             "items": []
           }
         ],
-        "Web Tech": [
-          {
-            "name": "HTML5 & CSS3",
-            "level": "Intermediate",
-            "items": [
-              "Tailwind CSS",
-              "Responsive Design"
-            ]
-          },
-          {
-            "name": "JavaScript",
-            "level": "Intermediate",
-            "items": [
-              "DOM API",
-              "ES6+"
-            ]
-          }
-        ],
+        
         "Statistical Tools": [
           {
-            "name": "Regression Analysis",
+            "name": "Linear Regression",
             "level": "Proficient",
             "items": []
           },
           {
-            "name": "Exploratory Data Analysis",
+            "name": "Convex Optimization",
             "level": "Proficient",
             "items": []
           },
@@ -1244,11 +1215,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             "level": "Proficient",
             "items": []
           },
-          {
-            "name": "K-Nearest Neighbours",
-            "level": "Proficient",
-            "items": []
-          }
+        ]
         ],
         "Environments": [
           {
@@ -1256,11 +1223,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             "level": "Proficient",
             "items": []
           },
-          {
-            "name": "VS Code",
-            "level": "Proficient",
-            "items": []
-          },
+        
           {
             "name": "Jupyter Notebook",
             "level": "Proficient",
@@ -1268,7 +1231,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           },
           {
             "name": "RStudio",
-            "level": "Proficient",
+            "level": "Intermediate",
             "items": []
           },
           {
@@ -1277,53 +1240,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             "items": []
           }
         ],
-        "Spoken Languages": [
-          {
-            "name": "English",
-            "level": "Fluent / Professional",
-            "items": []
-          },
-          {
-            "name": "Hindi",
-            "level": "Native / Bilingual",
-            "items": []
-          }
         ]
       },
-      "workshops": [
+      "workshops":
         {
-          "org": "TECH ANALYTICS LAB",
-          "period": "May 2026 – June 2026",
-          "location": "Remote",
-          "role": "Data Science Intern",
-          "bullets": [
-            "Completed applied tasks utilizing statistical models including linear regression, logistic regression, and random forests.",
-            "Built predictive models for customer churn, movie ratings, and sales forecasting.",
-            "Presented findings with clean visualizations and reproducible notebooks."
-          ],
-          "tags": [
-            "dplyr",
-            "ggplot2",
-            "randomForest",
-            "matplotlib",
-            "scikit-learn",
-            "pandas",
-            "numpy"
-          ],
-          "action": {
-            "label": "View Repository",
-            "badge": "GitHub",
-            "url": ""
-          }
-        },
-        {
-          "org": "NATIONAL ML WORKSHOP",
+          "org": "NS2ML-DE",
           "period": "July 2026",
-          "location": "Campus / Hybrid",
+          "location": "IIT Ropar",
           "role": "Workshop Participant",
           "bullets": [
-            "Attended intensive sessions on numerical methods and machine learning algorithms for differential equations.",
-            "Participated in hands-on lab sessions with faculty researchers."
+            "The program focused on the fascinating bridge between Numerical Solvers and Data-Driven Machine Learning in Differential Equations"
+            "Covering numerical solvers for ODEs/PDEs, including Physics-Informed Neural Networks (PINNs)"
+            "Hands-on lab sessions in MATLAB and Python."
           ],
           "tags": [
             "Numerical Methods",
@@ -1334,20 +1262,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           "action": {
             "label": "Certificate",
             "badge": "JPEG",
-            "url": ""
+            "url": "./NS2ML-certificate.jpg"
           }
         }
       ],
       "education": [
+        {"institution": "CAMBRIDGE SCHOOL GREATER NOIDA",
+          "period": "2011 – 2025",
+         "action": {
+            "label": " Class X",
+            "badge": "PDF",
+            "url": "./ClassX-marksheet.pdf"
+          }
+         "action": {
+            "label": " Class XII",
+            "badge": "PDF",
+            "url": "./ClassXII-marksheet.pdf"
+          }
+        }
         {
-          "institution": "INSTITUTE OF DATA & STATISTICS",
+          "institution": "INDIAN STATISTICAL INSTITUTE",
           "period": "2025 – Present",
           "degree": "Bachelor's of Statistical Data Science",
           "description": "Currently pursuing a rigorous programme focused on statistical modeling, optimization, inference, and applied machine learning.",
           "action": {
-            "label": "Transcript",
+            "label": "First Year",
             "badge": "PDF",
-            "url": ""
+            "url": "./First_Year.pdf"
           }
         }
       ],
