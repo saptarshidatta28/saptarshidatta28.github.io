@@ -106,6 +106,34 @@
       color: #ffffff;
       font-weight: 600;
     }
+    .timeline-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .timeline-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .timeline-dot {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hover-lift,
+    #projects-grid .card-surface,
+    .timeline-item .card-surface {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .hover-lift:hover,
+    #projects-grid .card-surface:hover,
+    .timeline-item:hover .card-surface {
+      transform: translateY(-4px);
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 12px 28px -10px rgba(239, 68, 68, 0.25);
+    }
+    .timeline-item:hover .timeline-dot {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.28);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-red-500/25 selection:text-red-200">
@@ -159,7 +187,7 @@
           </h1>
           <p id="hero-bio" class="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-400 mb-9"></p>
           <div class="flex flex-wrap items-center gap-4">
-            <a href="#contact" class="inline-flex items-center justify-center rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-red-600 transition-colors">
+            <a href="#contact" class="hover-lift inline-flex items-center justify-center rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-red-600">
               Let's connect
             </a>
           </div>
@@ -198,7 +226,7 @@
           <button type="button" data-journey="workshops" class="tab-btn">Workshops</button>
         </div>
       </div>
-      <div id="journey-content" class="card-surface rounded-xl p-6 md:p-8"></div>
+      <div id="journey-content" class="relative"></div>
     </section>
 
     <!-- Interests & Hobbies Section -->
@@ -217,13 +245,13 @@
           I'm always open to collaborating on new software and data-driven projects. Reach out and let's create something compelling together.
         </p>
         <div class="flex flex-wrap items-center gap-3 mb-7">
-          <button id="contact-email-btn" type="button" class="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-600 transition-colors">
+          <button id="contact-email-btn" type="button" class="hover-lift inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-600">
             Email me
           </button>
-          <button id="contact-linkedin-btn" type="button" class="inline-flex items-center justify-center rounded-md border border-borderSubtle bg-bg px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-accent transition-colors">
+          <button id="contact-linkedin-btn" type="button" class="hover-lift inline-flex items-center justify-center rounded-md border border-borderSubtle bg-bg px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-accent">
             LinkedIn profile
           </button>
-          <button id="contact-github-btn" type="button" class="inline-flex items-center justify-center rounded-md border border-borderSubtle bg-bg px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-accent transition-colors">
+          <button id="contact-github-btn" type="button" class="hover-lift inline-flex items-center justify-center rounded-md border border-borderSubtle bg-bg px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-accent">
             GitHub profile
           </button>
         </div>
@@ -379,7 +407,7 @@
           institution: "INDIAN STATISTICAL INSTITUTE",
           period: "2025 – Present",
           degree: "Bachelor's of Statistical Data Science",
-          description: "Currently pursuing a programme focused on statistical modeling, optimization, inference, and applied machine learning.",
+          description: "Currently pursuing a rigorous programme focused on statistical modeling, optimization, inference, and applied machine learning.",
           actions: [
             { label: "First Year", badge: "PDF", url: "./First_Year.pdf" }
           ]
@@ -393,15 +421,15 @@
         },
         {
           title: "Guitar",
-          description: "Playing guitar is one of my favorite hobbies-I don't get as much time for it nowadays, but I still love picking it up whenever I can."
+          description: "Playing guitar is one of my favorite hobbies,although I don't get as much time for it nowadays, but I still love picking it up whenever I can."
         },
         {
           title: "Cycling",
-          description: "Going on long rides with a good playlist—one of my favorite ways to unwind, stay active, and clear my head."
+          description: "Going on long rides with a good playlist-one of my favorite ways to unwind, stay active, and clear my head."
         },
         {
           title: "Basketball",
-          description: "Hitting the court whenever I get the chance-nothing beats the energy of a good game and the good time spent with friends"
+          description: "Hitting the court whenever I get the chance-nothing beats the energy of a good game and the good time spent with friends on the court."
         }
       ]
     };
@@ -558,6 +586,27 @@
       });
     }
 
+    let timelineObserver = null;
+
+    function observeTimelineItems() {
+      if (timelineObserver) timelineObserver.disconnect();
+      const items = document.querySelectorAll('#journey-content .timeline-item');
+      timelineObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      items.forEach((el, idx) => {
+        el.style.transitionDelay = `${idx * 90}ms`;
+        timelineObserver.observe(el);
+      });
+    }
+
     function renderJourney() {
       const tabs = document.querySelectorAll('#journey-tabs [data-journey]');
       tabs.forEach((btn) => {
@@ -567,27 +616,42 @@
       const container = document.getElementById('journey-content');
       container.innerHTML = '';
 
+      const track = document.createElement('div');
+      track.className = 'relative pl-8 md:pl-0';
+
+      // Fixed vertical timeline rail (Schooling complete + College <50% for Education; 100% for Workshops)
+      const railHeight = activeJourneyTab === 'education' ? '68%' : '100%';
+      const rail = document.createElement('div');
+      rail.className = 'absolute left-3 md:left-[188px] top-2 bottom-2 w-0.5 bg-borderSubtle rounded-full overflow-hidden';
+      rail.innerHTML = `<div class="w-full bg-accent" style="height: ${railHeight}"></div>`;
+      track.appendChild(rail);
+
+      const list = document.createElement('div');
+      list.className = 'space-y-8';
+
       if (activeJourneyTab === 'workshops') {
-        const list = document.createElement('div');
-        list.className = 'space-y-8';
         PORTFOLIO_DATA.workshops.forEach((item) => {
           const row = document.createElement('div');
-          row.className = 'grid grid-cols-1 md:grid-cols-12 gap-6 pb-8 border-b border-borderSubtle/50 last:border-b-0 last:pb-0';
+          row.className = 'timeline-item relative md:grid md:grid-cols-[170px_1fr] md:gap-12 items-start';
 
+          // Left timeline date + dot
           const left = document.createElement('div');
-          left.className = 'md:col-span-3 space-y-1';
+          left.className = 'mb-3 md:mb-0 md:text-right md:pr-4 relative';
           left.innerHTML = `
-            <p class="text-lg font-bold tracking-wider uppercase text-accent">${item.org}</p>
-            <p class="text-sm text-slate-400">${item.period}</p>
-            <p class="text-sm text-slate-500">${item.location}</p>
+            <span class="timeline-dot absolute -left-[25px] md:left-auto md:-right-[25px] top-1.5 h-3.5 w-3.5 rounded-full bg-accent border-2 border-bg"></span>
+            <span class="inline-block rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">${item.period}</span>
           `;
 
-          const right = document.createElement('div');
-          right.className = 'md:col-span-9 space-y-4';
-          const role = document.createElement('h3');
-          role.className = 'text-lg font-bold text-white';
-          role.textContent = item.role;
-          right.appendChild(role);
+          // Right card
+          const card = document.createElement('div');
+          card.className = 'card-surface rounded-xl p-6 space-y-4';
+          card.innerHTML = `
+            <div>
+              <p class="text-lg font-bold tracking-wider uppercase text-accent">${item.org}</p>
+              <p class="text-sm font-medium text-slate-400 mt-0.5">${item.location}</p>
+              <h3 class="text-lg font-bold text-white mt-2">${item.role}</h3>
+            </div>
+          `;
 
           const ul = document.createElement('ul');
           ul.className = 'space-y-2 text-sm text-slate-300';
@@ -597,7 +661,7 @@
             li.innerHTML = `<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span><span>${b}</span>`;
             ul.appendChild(li);
           });
-          right.appendChild(ul);
+          card.appendChild(ul);
 
           if (item.tags && item.tags.length > 0) {
             const tags = document.createElement('div');
@@ -608,40 +672,40 @@
               s.textContent = t;
               tags.appendChild(s);
             });
-            right.appendChild(tags);
+            card.appendChild(tags);
           }
 
           if (item.action) {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'resource-btn mt-2';
+            btn.className = 'resource-btn mt-1';
             btn.innerHTML = `<span>${item.action.label}</span>${item.action.badge ? `<span class="resource-tag">${item.action.badge}</span>` : ''}`;
             btn.addEventListener('click', () => handleResourceClick(item.action.url, `${item.role} — ${item.action.label}`, item.action.badge || 'LINK'));
-            right.appendChild(btn);
+            card.appendChild(btn);
           }
 
           row.appendChild(left);
-          row.appendChild(right);
+          row.appendChild(card);
           list.appendChild(row);
         });
-        container.appendChild(list);
       } else {
-        const list = document.createElement('div');
-        list.className = 'space-y-8';
         PORTFOLIO_DATA.education.forEach((edu) => {
           const row = document.createElement('div');
-          row.className = 'grid grid-cols-1 md:grid-cols-12 gap-6 pb-8 border-b border-borderSubtle/50 last:border-b-0 last:pb-0';
+          row.className = 'timeline-item relative md:grid md:grid-cols-[170px_1fr] md:gap-12 items-start';
 
+          // Left timeline date + dot
           const left = document.createElement('div');
-          left.className = 'md:col-span-3 space-y-1';
+          left.className = 'mb-3 md:mb-0 md:text-right md:pr-4 relative';
           left.innerHTML = `
-            <p class="text-xs font-bold tracking-wider uppercase text-accent">${edu.institution}</p>
-            <p class="text-xs text-slate-400">${edu.period}</p>
+            <span class="timeline-dot absolute -left-[25px] md:left-auto md:-right-[25px] top-1.5 h-3.5 w-3.5 rounded-full bg-accent border-2 border-bg"></span>
+            <span class="inline-block rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">${edu.period}</span>
           `;
 
-          const right = document.createElement('div');
-          right.className = 'md:col-span-9 space-y-3';
-          right.innerHTML = `
+          // Right card
+          const card = document.createElement('div');
+          card.className = 'card-surface rounded-xl p-6 space-y-3';
+          card.innerHTML = `
+            <p class="text-xs font-bold tracking-wider uppercase text-accent">${edu.institution}</p>
             ${edu.degree ? `<h3 class="text-lg font-bold text-white">${edu.degree}</h3>` : ''}
             ${edu.description ? `<p class="text-sm text-slate-300 leading-relaxed">${edu.description}</p>` : ''}
           `;
@@ -649,7 +713,7 @@
           const actionsList = edu.actions || (edu.action ? [edu.action] : []);
           if (actionsList.length > 0) {
             const btnGroup = document.createElement('div');
-            btnGroup.className = 'flex flex-wrap gap-2 pt-1';
+            btnGroup.className = 'flex flex-wrap gap-2 pt-2';
             actionsList.forEach((act) => {
               const btn = document.createElement('button');
               btn.type = 'button';
@@ -658,15 +722,18 @@
               btn.addEventListener('click', () => handleResourceClick(act.url, `${edu.institution} — ${act.label}`, act.badge));
               btnGroup.appendChild(btn);
             });
-            right.appendChild(btnGroup);
+            card.appendChild(btnGroup);
           }
 
           row.appendChild(left);
-          row.appendChild(right);
+          row.appendChild(card);
           list.appendChild(row);
         });
-        container.appendChild(list);
       }
+
+      track.appendChild(list);
+      container.appendChild(track);
+      observeTimelineItems();
     }
 
     function renderInterests() {
@@ -725,9 +792,13 @@
           openInfoModal(
             'EMAIL',
             PORTFOLIO_DATA.email,
-            'Email address copied to your clipboard! You can paste it into Gmail or any email app.'
+            'Email address copied to your clipboard! Opening Gmail compose...'
           );
-          window.open(`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(PORTFOLIO_DATA.email)}`, '_blank', 'noopener,noreferrer');
+          window.open(
+            `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(PORTFOLIO_DATA.email)}`,
+            '_blank',
+            'noopener,noreferrer'
+          );
         } else {
           openInfoModal('EMAIL', 'Contact Email', 'No email address has been configured yet.');
         }
